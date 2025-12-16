@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hippy折线图示例</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 200px;
+            margin: 20px 0;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+
+        .title {
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .example-section {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hippy折线图组件使用示例</h1>
+
+    <div class="example-section">
+        <div class="title">示例1：排位赛折线图</div>
+        <div class="description">展示排位赛段位变化</div>
+        <div class="chart-container">
+            <SlugSDKChart
+                chartType={0}
+                dataPoints={[1200, 1400, 1600, 1550, 1700, 1800]}
+                timeLabels={['08:00', '11:00', '14:00', '17:00', '20:00', '24:00']}
+                rankLabels={['青铜', '白银', '黄金', '铂金', '钻石', '星耀']}
+                showFill={true}
+                lineColor="#FF9900"
+                fillColor="rgba(255, 153, 0, 0.2)"
+                style={{width: '100%', height: 200}}
+            />
+        </div>
+    </div>
+
+    <div class="example-section">
+        <div class="title">示例2：巅峰赛折线图</div>
+        <div class="description">展示巅峰赛积分变化</div>
+        <div class="chart-container">
+            <SlugSDKChart
+                chartType={1}
+                dataPoints={[1650, 1720, 1780, 1750, 1820, 1800, 1850]}
+                timeLabels={['12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00']}
+                showFill={false}
+                lineColor="#FF5722"
+                style={{width: '100%', height: 200}}
+            />
+        </div>
+    </div>
+
+    <div class="example-section">
+        <div class="title">示例3：自定义样式折线图</div>
+        <div class="description">自定义颜色和样式</div>
+        <div class="chart-container">
+            <SlugSDKChart
+                chartType={1}
+                dataPoints={[1200, 1400, 1600, 1800, 2000]}
+                timeLabels={['00:00', '06:00', '12:00', '18:00', '24:00']}
+                showFill={true}
+                lineColor="#2196F3"
+                fillColor="rgba(33, 150, 243, 0.3)"
+                gridColor="#E0E0E0"
+                textColor="#333333"
+                style={{width: '100%', height: 200}}
+            />
+        </div>
+    </div>
+</body>
+</html>
